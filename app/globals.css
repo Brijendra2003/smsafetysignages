@@ -1,26 +1,388 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   SM Safety & Signages design tokens.
+   Palette is taken from the brand sheet (public/Logos.png):
+   navy #0F1B2D, orange #F97316, pink #E11D48, green #10B981,
+   grey #6B7280, light #F6F7FB, slate #1E293B.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-canvas: #f6f7fb;
+
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #6b7280;
+  --color-ink-600: #475569;
+  --color-ink-700: #334155;
+  --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a;
+
+  /* Primary: logo navy */
+  --color-brand-50: #eef2f8;
+  --color-brand-100: #d9e1ee;
+  --color-brand-200: #b4c2da;
+  --color-brand-300: #8197bb;
+  --color-brand-400: #52699a;
+  --color-brand-500: #34497a;
+  --color-brand-600: #24365f;
+  --color-brand-700: #1a2a4b;
+  --color-brand-800: #13213b;
+  --color-brand-900: #0f1b2d;
+  --color-brand-950: #081931;
+
+  /* Accent: logo orange (CTA) */
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-200: #fed7aa;
+  --color-accent-300: #fdba74;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+  --color-accent-800: #9a3412;
+
+  /* Secondary accent: logo pink/red */
+  --color-rose-50: #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+
+  /* Exit-sign green */
+  --color-success-50: #ecfdf5;
+  --color-success-100: #d1fae5;
+  --color-success-400: #34d399;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+
+  --color-safety-300: #fde047;
+  --color-safety-400: #facc15;
+  --color-safety-500: #eab308;
+
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #128c7e;
+
+  /* ---- Public website only (warm boutique look). The admin panel never uses these. ---- */
+  /* Warm off-white page and soft sand surfaces */
+  --color-cream: #fbf8f4;
+  --color-sand: #f4eee7;
+  --color-sand-200: #ebe2d7;
+  --color-sand-300: #ddd0c1;
+  /* Clay: the logo orange, deepened to a terracotta for buttons and highlights */
+  --color-clay-50: #fcf2ec;
+  --color-clay-100: #f8e2d5;
+  --color-clay-200: #f0c3a9;
+  --color-clay-500: #d5582c;
+  --color-clay-600: #c24a21;
+  --color-clay-700: #9e3c1b;
+  /* Pastel tiles for category cards */
+  --color-tile-sand: #efe6db;
+  --color-tile-sage: #e5ebe1;
+  --color-tile-blush: #f6e4df;
+  --color-tile-sky: #e3e9f0;
+  --color-tile-butter: #f6eed6;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  /* Geometric sans headings, as in the reference design. The admin panel switches this back to Montserrat. */
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-kalam), cursive;
+
+  --shadow-soft: 0 1px 2px rgb(15 27 45 / 0.04), 0 4px 16px rgb(15 27 45 / 0.06);
+  --shadow-lift: 0 10px 30px -10px rgb(15 27 45 / 0.25);
+  --shadow-cta: 0 10px 24px -8px rgb(249 115 22 / 0.55);
+  --shadow-cta-brand: 0 10px 24px -8px rgb(15 27 45 / 0.45);
+  --shadow-card: 0 1px 2px rgb(60 40 20 / 0.04), 0 8px 28px -12px rgb(60 40 20 / 0.14);
+  --shadow-clay: 0 10px 22px -10px rgb(194 74 33 / 0.6);
+
+  --animate-shimmer: shimmer 1.4s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink-800);
+}
+
+::selection {
+  background: var(--color-accent-200);
+  color: var(--color-brand-900);
+}
+
+/* ---------------- utilities ---------------- */
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 1024px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-600);
+}
+
+/* Small uppercase label used for nav items, buttons and card titles */
+@utility caps {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Small uppercase label in the accent colour, above headlines */
+@utility kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-clay-600);
+}
+
+/* Soft "window light" streaks over hero and promo scenes */
+@utility light-streaks {
+  background-image: repeating-linear-gradient(118deg, rgb(255 255 255 / 0.45) 0 46px, transparent 46px 150px);
+  filter: blur(18px);
+}
+
+/* Stone plinth used to stage products like a photo shoot */
+@utility plinth {
+  background-image: linear-gradient(180deg, #fafaf9 0%, #e7e5e4 55%, #d6d3d1 100%);
+  box-shadow: 0 18px 30px -18px rgb(15 27 45 / 0.45), inset 0 1px 0 #fff;
+}
+
+@utility hand {
+  font-family: var(--font-hand);
+}
+
+@utility brand-gradient {
+  background-image: linear-gradient(90deg, var(--color-accent-500), var(--color-rose-600));
+}
+
+@utility tricolor-line {
+  background-image: linear-gradient(90deg, var(--color-accent-500), var(--color-safety-400) 50%, var(--color-success-500));
+}
+
+@utility hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-safety-400) 0 12px,
+    var(--color-brand-900) 12px 24px
+  );
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(rgb(15 27 45 / 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Shimmering placeholder used for every loading state */
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-ink-200);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+    animation: shimmer 1.4s linear infinite;
+  }
+}
+
+/* ---------------- animations ---------------- */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes intro {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgb(37 211 102 / 0);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgb(16 185 129 / 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgb(16 185 129 / 0.9));
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes run {
+  0%,
+  100% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+@keyframes progress {
+  0% {
+    transform: translateX(-100%) scaleX(0.3);
+  }
+  50% {
+    transform: translateX(10%) scaleX(0.6);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.3);
+  }
+}
+@keyframes fill-bar {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes hero-progress {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.anim-intro {
+  animation: intro 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-pop {
+  animation: pop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-float {
+  animation: float 5s ease-in-out infinite;
+}
+.anim-glow {
+  animation: glow 2.6s ease-in-out infinite;
+}
+.anim-run {
+  animation: run 0.9s ease-in-out infinite;
+}
+.anim-pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+.anim-marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.anim-marquee:hover {
+  animation-play-state: paused;
+}
+.anim-progress {
+  animation: progress 1.2s ease-in-out infinite;
+}
+
+/* Scroll reveal (progressive enhancement) */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: intro linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
+}
+
+/* ---------------- preloader ---------------- */
+/* CSS failsafe: the splash always disappears after 5s even if JS never loads. */
+#sm-preloader {
+  animation: fade-out 0.4s ease 5s forwards;
+}
+#sm-preloader[data-done="true"] {
+  animation: fade-out 0.35s ease forwards;
+}
+.preloaded #sm-preloader {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton::after {
+    display: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
 }

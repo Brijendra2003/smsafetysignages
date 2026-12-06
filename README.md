@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SM Safety & Signages
 
-## Getting Started
+Website and admin panel for SM Safety & Signages: a B2B catalogue with a quote basket, plus a lightweight CRM for leads, orders, proforma invoices and website content.
 
-First, run the development server:
+Stack: Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4, Supabase (Postgres + Auth + RLS), Cloudinary. See [ARCHITECTURE.md](ARCHITECTURE.md) for the full design.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill in the Supabase and Cloudinary values.
+3. In Supabase → **SQL Editor**, run all of [supabase/schema.sql](supabase/schema.sql). It is safe to run again.
+4. In Supabase → **Authentication → Users**, add a user (auto-confirm), then make them an admin:
+   ```sql
+   insert into public.admin_users (user_id, full_name)
+   select id, 'Owner Name' from auth.users where email = 'owner@smsafety.in';
+   ```
+5. In **Authentication → Providers → Email**, turn off *Allow new users to sign up*.
+6. `npm run dev`, then open http://localhost:3000. The admin panel is at http://localhost:3000/admin.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Until the database is set up, the public site shows the built-in content from `lib/seed.ts`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+Everything shown on the website is edited from `/admin`:
 
-To learn more about Next.js, take a look at the following resources:
+- **Products, Categories**: catalogue, images (uploaded to Cloudinary), prices, featured items
+- **Hero Slides**: the round image carousel at the top of the home page. Upload images, show or hide them, drag to reorder, delete. Needs `supabase/hero-slides.sql` on databases created before this feature.
+- **Clients, Testimonials**: home page trust sections
+- **Settings**: phone, WhatsApp, email, address, hours, social links, announcement bar, homepage stats
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Changes go live on the next page load. You don't need to rebuild.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Loading behaviour (slow connections)
 
-## Deploy on Vercel
+- A brand splash screen on the first visit of each session. It hides itself after 5 s even if JavaScript fails to load.
+- A top progress bar during page navigation, and skeleton screens for every page (`loading.tsx`).
+- Images show a shimmer until they load and fall back to a placeholder if they fail.
+- A banner when the visitor is offline or on a 2G/3G/data-saver connection.
+- Spinners on every form submit, upload progress bars, and optimistic toggles in the admin panel.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`npm run dev` · `npm run build` · `npm start` · `npm run lint`
